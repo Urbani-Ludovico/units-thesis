@@ -18,6 +18,7 @@
 \DeclareStringOption{DepartmentCode}
 \DeclareStringOption[12pt]{FontSize}
 \DeclareStringOption[italian]{Language}
+\DeclareStringOption[1.25]{LineSpacing}
 \DeclareStringOption{SecondTeacher}
 \DeclareStringOption[oneside]{Side}
 \DeclareStringOption{Student}
@@ -56,6 +57,9 @@
 	skip = 10pt,
 	indent = 0pt
 ]{parskip}
+
+\RequirePackage{setspace}
+\setstretch{\option@LineSpacing}
 
 \RequirePackage{fontspec}
 \setmainfont{Latin Modern Roman}

@@ -93,6 +93,7 @@
 \fancypagestyle{style}{%
     \fancyhf{}%
 
+    \if@twoside
     % Even pages
     \fancyhead[LE]{\thepage}%
     \fancyhead[RE]{\nouppercase{\leftmark}}%
@@ -135,6 +136,9 @@
 \RequirePackage{dsfont} % mathds for digits
 
 \RequirePackage{mathtools}
+
+\RequirePackage{unicode-math}
+\setmathfont{Latin Modern Math}
 
 \RequirePackage{array}
 \renewcommand{\arraystretch}{1.5}

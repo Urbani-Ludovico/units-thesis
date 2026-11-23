@@ -55,7 +55,7 @@
 }
 
 \RequirePackage[
-	skip = 10pt,
+	skip = \baselineskip,
 	indent = 0pt
 ]{parskip}
 

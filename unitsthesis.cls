@@ -100,6 +100,10 @@
     % Odd pages
     \fancyhead[LO]{\nouppercase{\leftmark}}%
     \fancyhead[RO]{\thepage}%
+    \else
+        \fancyhead[L]{\nouppercase{\leftmark}}%
+        \fancyhead[R]{\thepage}%
+    \fi
 
     % Header
     \renewcommand{\headrulewidth}{0.4pt}%

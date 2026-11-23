@@ -52,9 +52,6 @@
     headheight = 15pt
 }
 
-\RequirePackage[utf8]{inputenc}
-\RequirePackage[T1]{fontenc}
-
 \RequirePackage[
 	skip = 10pt,
 	indent = 0pt
@@ -66,11 +63,23 @@
 \RequirePackage{xcolor}
 
 \RequirePackage{hyperref}
+\hypersetup{hidelinks}
 
 
 % ========================================
 % Babel
 % ========================================
+
+% If babel don't have correct hyphen for language
+\ifdefined\directlua
+    \@ifundefined{l@\option@Language}{%
+        \expandafter\newlanguage\csname l@\option@Language\endcsname
+        \directlua{
+            require("luatex-hyphen")
+            luatexhyphen.loadlanguage("\option@Language", \the\csname l@\option@Language\endcsname)
+        }%
+    }{}
+\fi
 
 \RequirePackage[\option@Language]{babel}
 

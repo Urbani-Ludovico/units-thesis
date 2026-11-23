@@ -48,7 +48,8 @@
 \geometry{
     a4paper,
     hmargin = 3cm,
-    vmargin = 4cm,
+    top = 4cm,
+    bottom = 3.5cm,
     headsep = 1.5cm,
     headheight = 15pt
 }

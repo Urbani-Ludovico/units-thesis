@@ -127,6 +127,18 @@
     \renewcommand{\footrulewidth}{0pt}%
 }
 
+\fancypagestyle{plain}{%
+    \fancyhf{}%
+    \if@twoside
+        \fancyhead[LE]{\thepage}%
+        \fancyhead[RO]{\thepage}%
+    \else
+        \fancyhead[R]{\thepage}%
+    \fi
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+}
+
 
 % ========================================
 % Bibliography

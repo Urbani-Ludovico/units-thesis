@@ -19,7 +19,7 @@
 \DeclareStringOption[12pt]{FontSize}
 \DeclareStringOption[italian]{Language}
 \DeclareStringOption{SecondTeacher}
-\DeclareStringOption[twoside]{Side}
+\DeclareStringOption[oneside]{Side}
 \DeclareStringOption{Student}
 \DeclareStringOption{StudentID}
 \DeclareStringOption{Teacher}

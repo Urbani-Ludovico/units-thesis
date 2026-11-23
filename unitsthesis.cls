@@ -70,6 +70,14 @@
 \RequirePackage{hyperref}
 \hypersetup{hidelinks}
 
+\RequirePackage{enumitem}
+\setlist{
+    topsep = 0pt,
+    partopsep = 0pt,
+    parsep = 0pt,
+    itemsep = 0.4\baselineskip
+}
+
 
 % ========================================
 % Babel

@@ -94,13 +94,13 @@
     \fancyhf{}%
 
     \if@twoside
-    % Even pages
-    \fancyhead[LE]{\thepage}%
-    \fancyhead[RE]{\nouppercase{\leftmark}}%
+        % Even pages
+        \fancyhead[LE]{\thepage}%
+        \fancyhead[RE]{\nouppercase{\leftmark}}%
 
-    % Odd pages
-    \fancyhead[LO]{\nouppercase{\leftmark}}%
-    \fancyhead[RO]{\thepage}%
+        % Odd pages
+        \fancyhead[LO]{\nouppercase{\leftmark}}%
+        \fancyhead[RO]{\thepage}%
     \else
         \fancyhead[L]{\nouppercase{\leftmark}}%
         \fancyhead[R]{\thepage}%
@@ -154,6 +154,49 @@
 
 \RequirePackage{graphicx}
 \RequirePackage{tabularray}
+
+% Caption with correct position
+\RequirePackage{caption}
+\captionsetup[table]{position = top}
+
+% ========================================
+% List of figures and tables
+% ========================================
+
+% Print list only if file exists and is not empty
+\newif\ifunitsthesis@nonempty
+
+% #1 = file extension, #2 = list command, #3 = title used in the table of contents
+\newcommand{\unitsthesis@list}[3]{%
+    \global\unitsthesis@nonemptyfalse
+    \IfFileExists{\jobname.#1}{%
+        \begingroup
+        \endlinechar=-1
+        \openin\@inputcheck=\jobname.#1\relax
+        \loop
+            \read\@inputcheck to \@tempa
+            \edef\@tempb{\detokenize\expandafter{\@tempa}}%
+            \@expandtwoargs\in@{\detokenize{contentsline}}{\@tempb}%
+            \ifin@ \global\unitsthesis@nonemptytrue \fi
+        \unless\ifeof\@inputcheck
+        \repeat
+        \closein\@inputcheck
+        \endgroup
+    }{}%
+    \ifunitsthesis@nonempty
+        % Unnumbered chapter listed in the table of contents, like the bibliography
+        \cleardoublepage
+        \phantomsection
+        \addcontentsline{toc}{chapter}{#3}%
+        #2%
+    \else
+        \if@filesw
+            \expandafter\newwrite\csname tf@#1\endcsname
+            \immediate\openout\csname tf@#1\endcsname=\jobname.#1\relax
+        \fi
+    \fi
+}
+
 
 \AtBeginDocument{
     \frontmatter
@@ -230,28 +273,6 @@
     \tableofcontents
     \cleardoublepage
 
-    \IfFileExists{\jobname.lot}{
-        \begingroup
-        \endlinechar=-1
-        \read\@inputcheck to \@tempa
-        \ifeof\@inputcheck\else
-            \listoftables
-            \cleardoublepage
-        \fi
-        \endgroup
-    }{}
-
-    \IfFileExists{\jobname.lof}{
-        \begingroup
-        \endlinechar=-1
-        \read\@inputcheck to \@tempa
-        \ifeof\@inputcheck\else
-            \listoffigures
-            \cleardoublepage
-        \fi
-        \endgroup
-    }{}
-
     %
     % Content
     %
@@ -261,5 +282,8 @@
 
 
 \AtEndDocument{
-    \printbibliography
+    \printbibliography[heading=bibintoc]
+
+    \unitsthesis@list{lof}{\listoffigures}{\listfigurename}
+    \unitsthesis@list{lot}{\listoftables}{\listtablename}
 }

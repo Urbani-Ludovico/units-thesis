@@ -119,7 +119,8 @@
 % Bibliography
 % ========================================
 
-\usepackage[
+\RequirePackage{csquotes}
+\RequirePackage[
     backend = biber,
     style = numeric-comp,
     sorting = ynt

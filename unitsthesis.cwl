@@ -1,70 +1,60 @@
-\LoadClass{book}
+# unitsthesis class
+# LaTeX class for UniTs theses (based on book)
 
-myclass:Course#K
-myclass:Department#K
-myclass:DepartmentCode#K
-myclass:FontSize#K
-myclass:Language#K
-myclass:SecondTeacher#K
-myclass:Side#K
-myclass:Student#K
-myclass:StudentID#K
-myclass:Teacher#K
-myclass:Title#K
-myclass:Subtitle#K
+#include:class-book
 
+# Class options
+#keyvals:\documentclass/unitsthesis
+Course=%<text%>
+Department=%<text%>
+DepartmentCode=%<code%>
+FontSize=%<size%>
+Language=%<language%>
+LineSpacing=%<factor%>
+SecondTeacher=%<name%>
+Side=#oneside,twoside
+Student=%<name%>
+StudentID=%<id%>
+Teacher=%<name%>
+Title=%<text%>
+Subtitle=%<text%>
+#endkeyvals
 
-% ========================================
-% Page settings
-% ========================================
+# Options
+#include:kvoptions
 
+# Page settings
 #include:geometry
-#include:inputenc
-#include:fontenc
 #include:parskip
+#include:setspace
 #include:fontspec
-#inlcude:xcolor
-#inlcude:hyperref
+#include:xcolor
+#include:hyperref
+#include:enumitem
 
-
-% ========================================
-% Babel
-% ========================================
-
+# Babel and \autoref names
 #include:babel
+#include:ifthen
 
-
-% ========================================
-% Fancy style
-% ========================================
-
+# Fancy style
 #include:fancyhdr
 
-
-% ========================================
-% Bibliography
-% ========================================
-
+# Bibliography
+#include:csquotes
 #include:biblatex
 
-
-% ========================================
-% Math
-% ========================================
-
+# Math
 #include:amsmath
 #include:amssymb
 #include:dsfont
 #include:mathtools
+#include:unicode-math
 #include:array
 
-\argmax
-\argmin
+\argmax#m
+\argmin#m
 
-
-% ========================================
-% Begin and End
-% ========================================
-
+# Figures and tables
 #include:graphicx
 #include:tabularray
+#include:caption

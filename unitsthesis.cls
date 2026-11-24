@@ -6,6 +6,7 @@
 % Options
 % ========================================
 
+% Class options are given as key = value pairs
 \RequirePackage{kvoptions}
 
 \SetupKeyvalOptions{
@@ -13,6 +14,7 @@
     prefix=option@
 }
 
+% Title page data, font size, language, line spacing and page sides
 \DeclareStringOption{Course}
 \DeclareStringOption{Department}
 \DeclareStringOption{DepartmentCode}
@@ -34,6 +36,7 @@
 % Class extension
 % ========================================
 
+% Based on the standard book class
 \PassOptionsToClass{\option@Side}{book}
 \PassOptionsToClass{\option@FontSize}{book}
 
@@ -44,6 +47,7 @@
 % Page settings
 % ========================================
 
+% A4 page with wide margins
 \RequirePackage{geometry}
 \geometry{
     a4paper,
@@ -54,22 +58,27 @@
     headheight = 15pt
 }
 
+% Paragraphs separated by a blank line, without indentation
 \RequirePackage[
 	skip = \baselineskip,
 	indent = 0pt
 ]{parskip}
 
+% Line spacing from the LineSpacing option
 \RequirePackage{setspace}
 \setstretch{\option@LineSpacing}
 
+% Latin Modern font (LuaLaTeX / XeLaTeX)
 \RequirePackage{fontspec}
 \setmainfont{Latin Modern Roman}
 
 \RequirePackage{xcolor}
 
+% Clickable links, without coloured boxes
 \RequirePackage{hyperref}
 \hypersetup{hidelinks}
 
+% Compact lists: parskip would put a full blank line between items
 \RequirePackage{enumitem}
 \setlist{
     topsep = 0pt,
@@ -83,7 +92,7 @@
 % Babel
 % ========================================
 
-% If babel don't have correct hyphen for language
+% Load the hyphenation patterns at runtime if the LuaLaTeX format lacks them
 \ifdefined\directlua
     \@ifundefined{l@\option@Language}{%
         \expandafter\newlanguage\csname l@\option@Language\endcsname
@@ -126,6 +135,7 @@
 
 \RequirePackage{fancyhdr}
 
+% Main page style: chapter name and page number in the header
 \fancypagestyle{style}{%
     \fancyhf{}%
 
@@ -150,6 +160,7 @@
     \renewcommand{\footrulewidth}{0pt}%
 }
 
+% First page of each chapter: page number at the top, without rule
 \fancypagestyle{plain}{%
     \fancyhf{}%
     \if@twoside
@@ -167,6 +178,7 @@
 % Bibliography
 % ========================================
 
+% Numeric citations, sorted by year, name and title
 \RequirePackage{csquotes}
 \RequirePackage[
     backend = biber,
@@ -174,6 +186,7 @@
     sorting = ynt
 ]{biblatex}
 
+% Allow line breaks inside long URLs
 \setcounter{biburllcpenalty}{7000}
 \setcounter{biburlucpenalty}{8000}
 
@@ -189,12 +202,15 @@
 
 \RequirePackage{mathtools}
 
+% Math font matching the text font
 \RequirePackage{unicode-math}
 \setmathfont{Latin Modern Math}
 
+% More vertical space in arrays and tables
 \RequirePackage{array}
 \renewcommand{\arraystretch}{1.5}
 
+% Operators with limits below, e.g. \argmin_x
 \DeclareMathOperator*{\argmax}{arg\,max}
 \DeclareMathOperator*{\argmin}{arg\,min}
 
@@ -206,7 +222,7 @@
 \RequirePackage{graphicx}
 \RequirePackage{tabularray}
 
-% Caption with correct position
+% Table captions above the table, all captions centred
 \RequirePackage{caption}
 \captionsetup[table]{position = top}
 \captionsetup{justification = centering}
@@ -215,7 +231,7 @@
 % List of figures and tables
 % ========================================
 
-% Print list only if file exists and is not empty
+% Print a list only if its auxiliary file has at least one entry
 \newif\ifunitsthesis@nonempty
 
 % #1 = file extension, #2 = list command, #3 = title used in the table of contents
@@ -242,6 +258,7 @@
         \addcontentsline{toc}{chapter}{#3}%
         #2%
     \else
+        % Empty list: recreate the file so that new entries are collected
         \if@filesw
             \expandafter\newwrite\csname tf@#1\endcsname
             \immediate\openout\csname tf@#1\endcsname=\jobname.#1\relax
@@ -250,6 +267,7 @@
 }
 
 
+% Front matter: title page and table of contents
 \AtBeginDocument{
     \frontmatter
     \pagestyle{empty}
@@ -333,6 +351,7 @@
 }
 
 
+% Back matter: bibliography, list of figures and list of tables
 \AtEndDocument{
     \printbibliography[heading=bibintoc]
 

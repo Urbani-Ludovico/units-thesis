@@ -1,23 +1,29 @@
 # unitsthesis class
-# LaTeX class for UniTs theses (based on book)
+# LaTeX class for theses at the University of Trieste (based on book)
+# Options not listed below are passed to the book class
 
 #include:class-book
 
 # Class options
 #keyvals:\documentclass/unitsthesis
+AcademicYear=%<year%>
 Course=%<text%>
 Department=%<text%>
 DepartmentCode=%<code%>
 FontSize=%<size%>
-Language=%<language%>
+Language=#italian,english
 LineSpacing=%<factor%>
 SecondTeacher=%<name%>
+SecondTeacherLabel=%<text%>
 Side=#oneside,twoside
 Student=%<name%>
 StudentID=%<id%>
+StudentLabel=%<text%>
 Teacher=%<name%>
+TeacherLabel=%<text%>
 Title=%<text%>
 Subtitle=%<text%>
+ThesisType=%<text%>
 #endkeyvals
 
 # Options
@@ -29,7 +35,6 @@ Subtitle=%<text%>
 #include:setspace
 #include:fontspec
 #include:xcolor
-#include:hyperref
 #include:enumitem
 
 # Babel and \autoref names
@@ -39,13 +44,17 @@ Subtitle=%<text%>
 # Fancy style
 #include:fancyhdr
 
+# Page styles defined by the class
+#keyvals:\pagestyle,\thispagestyle
+style
+#endkeyvals
+
 # Bibliography
 #include:csquotes
 #include:biblatex
 
 # Math
 #include:amsmath
-#include:amssymb
 #include:dsfont
 #include:mathtools
 #include:unicode-math
@@ -58,3 +67,4 @@ Subtitle=%<text%>
 #include:graphicx
 #include:tabularray
 #include:caption
+#include:hyperref

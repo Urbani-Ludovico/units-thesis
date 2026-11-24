@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{unitsthesis}[2026/10/01 Latex class for UniTs thesis]
+\ProvidesClass{unitsthesis}[2026/11/24 LaTeX class for UniTs theses]
 
 
 % ========================================
@@ -9,12 +9,16 @@
 % Class options are given as key = value pairs
 \RequirePackage{kvoptions}
 
+% Comparisons between option values (e.g. the language)
+\RequirePackage{ifthen}
+
 \SetupKeyvalOptions{
     family=options,
     prefix=option@
 }
 
 % Title page data, font size, language, line spacing and page sides
+\DeclareStringOption{AcademicYear}
 \DeclareStringOption{Course}
 \DeclareStringOption{Department}
 \DeclareStringOption{DepartmentCode}
@@ -22,14 +26,28 @@
 \DeclareStringOption[italian]{Language}
 \DeclareStringOption[1.25]{LineSpacing}
 \DeclareStringOption{SecondTeacher}
+\DeclareStringOption{SecondTeacherLabel}
 \DeclareStringOption[oneside]{Side}
 \DeclareStringOption{Student}
 \DeclareStringOption{StudentID}
+\DeclareStringOption{StudentLabel}
 \DeclareStringOption{Teacher}
+\DeclareStringOption{TeacherLabel}
 \DeclareStringOption{Title}
 \DeclareStringOption{Subtitle}
+\DeclareStringOption{ThesisType}
+
+% Any other option (e.g. draft) goes to the book class
+\DeclareDefaultOption{\PassOptionsToClass{\CurrentOption}{book}}
 
 \ProcessKeyvalOptions*
+
+% Warn about missing title page data
+\@for\unitsthesis@key:=Title,Student,Teacher,Department,DepartmentCode,Course,AcademicYear\do{%
+    \expandafter\ifx\csname option@\unitsthesis@key\endcsname\@empty
+        \ClassWarningNoLine{unitsthesis}{Option `\unitsthesis@key' is empty}%
+    \fi
+}
 
 
 % ========================================
@@ -74,10 +92,6 @@
 
 \RequirePackage{xcolor}
 
-% Clickable links, without coloured boxes
-\RequirePackage{hyperref}
-\hypersetup{hidelinks}
-
 % Compact lists: parskip would put a full blank line between items
 \RequirePackage{enumitem}
 \setlist{
@@ -105,28 +119,28 @@
 
 \RequirePackage[\option@Language]{babel}
 
-% Names used by \autoref, in the language of the document
-\RequirePackage{ifthen}
+
+
+% Title page texts in the language of the document (Italian by default)
 \ifthenelse{\equal{\option@Language}{english}}{%
-    \addto\extrasenglish{%
-        \renewcommand{\sectionautorefname}{Section}%
-        \renewcommand{\subsectionautorefname}{Section}%
-        \renewcommand{\subsubsectionautorefname}{Section}%
-        \renewcommand{\figureautorefname}{Figure}%
-        \renewcommand{\tableautorefname}{Table}%
-        \renewcommand{\equationautorefname}{Equation}%
-    }%
-}{}
-\ifthenelse{\equal{\option@Language}{italian}}{%
-    \addto\extrasitalian{%
-        \renewcommand{\sectionautorefname}{Sezione}%
-        \renewcommand{\subsectionautorefname}{Sezione}%
-        \renewcommand{\subsubsectionautorefname}{Sezione}%
-        \renewcommand{\figureautorefname}{Figura}%
-        \renewcommand{\tableautorefname}{Tabella}%
-        \renewcommand{\equationautorefname}{Equazione}%
-    }%
-}{}
+    \def\unitsthesis@thesistype{Bachelor's thesis}%
+    \def\unitsthesis@student{Candidate}%
+    \def\unitsthesis@teacher{Supervisor}%
+    \def\unitsthesis@secondteacher{Co-supervisor}%
+    \def\unitsthesis@academicyear{Academic Year}%
+}{%
+    \def\unitsthesis@thesistype{Tesi di laurea triennale}%
+    \def\unitsthesis@student{Laureando}%
+    \def\unitsthesis@teacher{Relatore}%
+    \def\unitsthesis@secondteacher{Correlatore}%
+    \def\unitsthesis@academicyear{Anno Accademico}%
+}
+
+% Options given by the user replace the default texts (e.g. StudentLabel = Laureanda)
+\ifx\option@ThesisType\@empty\else \let\unitsthesis@thesistype\option@ThesisType \fi
+\ifx\option@StudentLabel\@empty\else \let\unitsthesis@student\option@StudentLabel \fi
+\ifx\option@TeacherLabel\@empty\else \let\unitsthesis@teacher\option@TeacherLabel \fi
+\ifx\option@SecondTeacherLabel\@empty\else \let\unitsthesis@secondteacher\option@SecondTeacherLabel \fi
 
 
 % ========================================
@@ -197,7 +211,6 @@
 
 \RequirePackage{amsmath}
 
-\RequirePackage{amssymb}
 \RequirePackage{dsfont} % mathds for digits
 
 \RequirePackage{mathtools}
@@ -226,6 +239,39 @@
 \RequirePackage{caption}
 \captionsetup[table]{position = top}
 \captionsetup{justification = centering}
+
+% Clickable links, without coloured boxes, and PDF metadata
+% hyperref is loaded after the other packages, as its documentation recommends
+\RequirePackage{hyperref}
+\hypersetup{
+    hidelinks,
+    pdftitle = {\option@Title},
+    pdfsubject = {\option@Subtitle},
+    pdfauthor = {\option@Student}
+}
+
+% Names used by \autoref, in the language of the document
+% Defined after hyperref, otherwise its own names would replace them
+\ifthenelse{\equal{\option@Language}{english}}{%
+    \addto\extrasenglish{%
+        \renewcommand{\sectionautorefname}{Section}%
+        \renewcommand{\subsectionautorefname}{Section}%
+        \renewcommand{\subsubsectionautorefname}{Section}%
+        \renewcommand{\figureautorefname}{Figure}%
+        \renewcommand{\tableautorefname}{Table}%
+        \renewcommand{\equationautorefname}{Equation}%
+    }%
+}{}
+\ifthenelse{\equal{\option@Language}{italian}}{%
+    \addto\extrasitalian{%
+        \renewcommand{\sectionautorefname}{Sezione}%
+        \renewcommand{\subsectionautorefname}{Sezione}%
+        \renewcommand{\subsubsectionautorefname}{Sezione}%
+        \renewcommand{\figureautorefname}{Figura}%
+        \renewcommand{\tableautorefname}{Tabella}%
+        \renewcommand{\equationautorefname}{Equazione}%
+    }%
+}{}
 
 % ========================================
 % List of figures and tables
@@ -284,18 +330,23 @@
         \centering
         \fontsize{12}{16}\selectfont
 
-        \includegraphics[
-            height = 3cm,
-            width = \textwidth,
-            keepaspectratio
-        ]{./unitsthesis.images/departments/\option@DepartmentCode.pdf}\\[20pt]
+        % Department logo, skipped with a warning if the file is missing
+        \IfFileExists{./unitsthesis.images/departments/\option@DepartmentCode.pdf}{%
+            \includegraphics[
+                height = 3cm,
+                width = \textwidth,
+                keepaspectratio
+            ]{./unitsthesis.images/departments/\option@DepartmentCode.pdf}\\[20pt]
+        }{%
+            \ClassWarningNoLine{unitsthesis}{Logo for department `\option@DepartmentCode' not found}%
+        }
         \textbf{\large UNIVERSITÀ DEGLI STUDI DI TRIESTE}
         \vspace{20pt}
         \hrule
         \vspace{10pt}
-        \MakeUppercase{\option@Department}\\[10pt]
-        {\option@Course}\\[50pt]
-        {TESI DI LAUREA TRIENNALE}
+        \ifx\option@Department\@empty\else \MakeUppercase{\option@Department}\\[10pt] \fi
+        \ifx\option@Course\@empty\else {\option@Course}\\[50pt] \fi
+        {\MakeUppercase{\unitsthesis@thesistype}}
 
         \vfill
 
@@ -308,7 +359,7 @@
 
         \begin{minipage}[t]{0.3\textwidth}
             \centering
-            \textbf{Laureando}\\[5pt]
+            \textbf{\unitsthesis@student}\\[5pt]
             \option@Student
             \ifx\option@StudentID\@empty
             \else
@@ -319,19 +370,21 @@
         \hspace{0.3\textwidth}
         \begin{minipage}[t]{0.3\textwidth}
             \centering
-            \textbf{Relatore}\\[5pt]
+            \textbf{\unitsthesis@teacher}\\[5pt]
             \option@Teacher
             \ifx\option@SecondTeacher\@empty
             \else
                 \\[10pt]
-                \textbf{Correlatore}\\[5pt]
+                \textbf{\unitsthesis@secondteacher}\\[5pt]
                 \option@SecondTeacher
             \fi
         \end{minipage}
 
         \vfill
 
-        {\large Anno Accademico 2025/2026}
+        \ifx\option@AcademicYear\@empty\else
+            {\large \unitsthesis@academicyear{} \option@AcademicYear}
+        \fi
     \end{titlepage}
     \restoregeometry
     \cleardoublepage

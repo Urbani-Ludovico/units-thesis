@@ -329,18 +329,18 @@
 \newcommand{\unitsthesis@printepigraph}{%
     \ifx\unitsthesis@epigraph\@empty\else
         \thispagestyle{empty}%
-        \null\vspace*{0.25\textheight}%
+        \null\vfill%
         \begin{flushright}
             \begin{minipage}{0.6\textwidth}
-                \raggedleft
+                \raggedleft\large
                 {\itshape \unitsthesis@epigraph\par}
                 \ifx\unitsthesis@epigraphauthor\@empty\else
-                    \vspace{0.5\baselineskip}
+                    \vspace{\baselineskip}
                     --- \unitsthesis@epigraphauthor\par
                 \fi
             \end{minipage}
         \end{flushright}
-        \vfill
+        \vfill\vfill
         \cleardoublepage
     \fi
 }

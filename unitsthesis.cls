@@ -96,6 +96,29 @@
 
 \RequirePackage[\option@Language]{babel}
 
+% Names used by \autoref, in the language of the document
+\RequirePackage{ifthen}
+\ifthenelse{\equal{\option@Language}{english}}{%
+    \addto\extrasenglish{%
+        \renewcommand{\sectionautorefname}{Section}%
+        \renewcommand{\subsectionautorefname}{Section}%
+        \renewcommand{\subsubsectionautorefname}{Section}%
+        \renewcommand{\figureautorefname}{Figure}%
+        \renewcommand{\tableautorefname}{Table}%
+        \renewcommand{\equationautorefname}{Equation}%
+    }%
+}{}
+\ifthenelse{\equal{\option@Language}{italian}}{%
+    \addto\extrasitalian{%
+        \renewcommand{\sectionautorefname}{Sezione}%
+        \renewcommand{\subsectionautorefname}{Sezione}%
+        \renewcommand{\subsubsectionautorefname}{Sezione}%
+        \renewcommand{\figureautorefname}{Figura}%
+        \renewcommand{\tableautorefname}{Tabella}%
+        \renewcommand{\equationautorefname}{Equazione}%
+    }%
+}{}
+
 
 % ========================================
 % Fancy style

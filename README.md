@@ -21,6 +21,7 @@ Every thesis repeats the same work: a title page with the university and departm
 - [Department logos](#department-logos)
 - [Structure of the document](#structure-of-the-document)
 - [The title page](#the-title-page)
+- [Epigraph](#epigraph)
 - [Writing the chapters](#writing-the-chapters)
 - [Page layout and typography](#page-layout-and-typography)
 - [Language and cross-references](#language-and-cross-references)
@@ -46,6 +47,7 @@ When you compile a document with `unitsthesis`, the class automatically:
 
 - builds the **title page** from the options, with the logo of your department (the logos of several UniTs departments are already included);
 - writes the title page texts in **Italian or English** (*Laureando* / *Candidate*, *Relatore* / *Supervisor*, …) and lets you change each of them, for example to use the feminine form;
+- adds an optional **epigraph** (a quotation on its own page) after the title page;
 - adds the **table of contents** after the title page, with Roman page numbers;
 - starts your chapters on page 1, with the chapter name and the page number in the header;
 - adds the **bibliography** at the end, listed in the table of contents, with numeric citations;
@@ -144,6 +146,12 @@ This `main.tex` uses **every option** of the class. Optional options can simply 
 
 % Bibliography database
 \addbibresource{bibliography.bib}
+
+% Optional: a quotation printed on its own page after the title page
+\Epigraph[Francesco De Gregori, \textit{La leva calcistica della classe '68}]{%
+    Ma Nino non aver paura\\
+    di sbagliare un calcio di rigore%
+}
 
 % Folder of figures and plots
 \graphicspath{{images/}}
@@ -446,6 +454,7 @@ The final PDF is made of these parts, in this order:
 | Part | Added by | Page numbers |
 |---|---|---|
 | Title page | the class | none |
+| Epigraph | the class, only if `\Epigraph` is used | none |
 | Table of contents | the class | Roman (i, ii, …) |
 | Your chapters | you | Arabic, starting from 1 |
 | Bibliography | the class | Arabic, continued |
@@ -484,6 +493,28 @@ Default labels by language:
 | Academic year | Anno Accademico | Academic Year |
 
 The university name is always written in Italian, because it is the official name that also appears in the logos.
+
+## Epigraph
+
+An epigraph is a short quotation placed at the beginning of the thesis. To add one, use `\Epigraph` in the **preamble**, that is between `\documentclass` and `\begin{document}`:
+
+```latex
+\Epigraph[<author>]{<text>}
+```
+
+- `<text>` is the quotation. It is printed in italics; use `\\` to break lines (for example between the lines of a poem or a song) and a blank line to start a new paragraph.
+- `<author>` is optional. When present, it is printed below the quotation, preceded by a dash. It may also contain the source, for example the title of a book or a song.
+
+```latex
+\Epigraph[Donald E. Knuth]{%
+    Beware of bugs in the above code;\\
+    I have only proved it correct, not tried it.%
+}
+```
+
+The quotation is printed on its own page, right after the title page and before the table of contents, in a block aligned to the right in the upper third of the page. The page has no header and no page number. With `Side = twoside` the table of contents still starts on a right-hand page.
+
+If `\Epigraph` is not used, no page is added. If it is used more than once, only the last quotation is printed. Using it inside the document body raises an error, because the epigraph page is built at `\begin{document}`.
 
 ## Writing the chapters
 

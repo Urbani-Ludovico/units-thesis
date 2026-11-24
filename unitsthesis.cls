@@ -313,6 +313,39 @@
 }
 
 
+% ========================================
+% Epigraph
+% ========================================
+
+% \Epigraph[<author>]{<text>}
+\newcommand{\unitsthesis@epigraph}{}
+\newcommand{\unitsthesis@epigraphauthor}{}
+\NewDocumentCommand{\Epigraph}{O{} +m}{%
+    \renewcommand{\unitsthesis@epigraph}{#2}%
+    \renewcommand{\unitsthesis@epigraphauthor}{#1}%
+}
+\@onlypreamble\Epigraph
+
+\newcommand{\unitsthesis@printepigraph}{%
+    \ifx\unitsthesis@epigraph\@empty\else
+        \thispagestyle{empty}%
+        \null\vspace*{0.25\textheight}%
+        \begin{flushright}
+            \begin{minipage}{0.6\textwidth}
+                \raggedleft
+                {\itshape \unitsthesis@epigraph\par}
+                \ifx\unitsthesis@epigraphauthor\@empty\else
+                    \vspace{0.5\baselineskip}
+                    --- \unitsthesis@epigraphauthor\par
+                \fi
+            \end{minipage}
+        \end{flushright}
+        \vfill
+        \cleardoublepage
+    \fi
+}
+
+
 % Front matter: title page and table of contents
 \AtBeginDocument{
     \frontmatter
@@ -388,6 +421,11 @@
     \end{titlepage}
     \restoregeometry
     \cleardoublepage
+
+    %
+    % Epigraph
+    %
+    \unitsthesis@printepigraph
 
     %
     % Table of contents

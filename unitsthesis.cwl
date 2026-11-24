@@ -63,6 +63,10 @@ style
 \argmax#m
 \argmin#m
 
+# Epigraph (preamble only)
+\Epigraph{text}#p
+\Epigraph[author]{text}#p
+
 # Figures and tables
 #include:graphicx
 #include:tabularray

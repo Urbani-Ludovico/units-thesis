@@ -174,6 +174,9 @@
     sorting = ynt
 ]{biblatex}
 
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+
 
 % ========================================
 % Math

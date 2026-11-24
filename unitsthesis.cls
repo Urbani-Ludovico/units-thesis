@@ -209,6 +209,7 @@
 % Caption with correct position
 \RequirePackage{caption}
 \captionsetup[table]{position = top}
+\captionsetup{justification = centering}
 
 % ========================================
 % List of figures and tables

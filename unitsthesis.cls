@@ -423,7 +423,7 @@
             \fi
         \end{minipage}
 
-        \vfill
+        \vfill\vfill
 
         \ifx\option@AcademicYear\@empty\else
             {\large \unitsthesis@academicyear{} \option@AcademicYear}

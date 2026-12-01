@@ -347,6 +347,17 @@
 
 
 % Front matter: title page and table of contents
+% Department name on the title page, in upper case: a | in the Department option starts a new line
+% (a \\ cannot be used there, because packages such as geometry also read the class options)
+\ExplSyntaxOn
+\cs_new_protected:Npn \unitsthesis@department
+    {
+        \tl_set_eq:NN \l_tmpa_tl \option@Department
+        \tl_replace_all:Nnn \l_tmpa_tl { | } { \\ }
+        \exp_args:NV \MakeUppercase \l_tmpa_tl
+    }
+\ExplSyntaxOff
+
 \AtBeginDocument{
     \frontmatter
     \pagestyle{empty}
@@ -361,7 +372,8 @@
     }
     \begin{titlepage}
         \centering
-        \fontsize{12}{16}\selectfont
+        % Whole title page in bold, so it stays readable when printed in gold on card
+        \fontsize{12}{16}\selectfont\bfseries
 
         % Department logo, skipped with a warning if the file is missing
         \IfFileExists{./unitsthesis.images/departments/\option@DepartmentCode.pdf}{%
@@ -373,43 +385,41 @@
         }{%
             \ClassWarningNoLine{unitsthesis}{Logo for department `\option@DepartmentCode' not found}%
         }
-        \textbf{\large UNIVERSITÀ DEGLI STUDI DI TRIESTE}
+        {\large UNIVERSITÀ DEGLI STUDI DI TRIESTE}
         \vspace{20pt}
-        \hrule
+        \hrule height 0.6pt
         \vspace{10pt}
-        \ifx\option@Department\@empty\else \MakeUppercase{\option@Department}\\[10pt] \fi
-        \ifx\option@Course\@empty\else {\option@Course}\\[50pt] \fi
+        \ifx\option@Department\@empty\else {\small \unitsthesis@department}\\[10pt] \fi
+        \ifx\option@Course\@empty\else {\small \option@Course}\\[40pt] \fi
         {\MakeUppercase{\unitsthesis@thesistype}}
 
         \vfill
 
-        \textbf{ 
-            {\LARGE \option@Title}\\[10pt]
-            {\large \option@Subtitle}
-        }
+        {\LARGE \option@Title}\\[10pt]
+        {\large \option@Subtitle}
 
-        \vfill
+        \vfill\vfill
 
-        \begin{minipage}[t]{0.3\textwidth}
+        \begin{minipage}[t]{0.45\textwidth}
             \centering
-            \textbf{\unitsthesis@student}\\[5pt]
-            \option@Student
+            \MakeUppercase{\unitsthesis@student}\\[5pt]
+            {\large \option@Student}
             \ifx\option@StudentID\@empty
             \else
                 \\
                 \option@StudentID
             \fi
         \end{minipage}
-        \hspace{0.3\textwidth}
-        \begin{minipage}[t]{0.3\textwidth}
+        \hfill
+        \begin{minipage}[t]{0.45\textwidth}
             \centering
-            \textbf{\unitsthesis@teacher}\\[5pt]
-            \option@Teacher
+            \MakeUppercase{\unitsthesis@teacher}\\[5pt]
+            {\large \option@Teacher}
             \ifx\option@SecondTeacher\@empty
             \else
                 \\[10pt]
-                \textbf{\unitsthesis@secondteacher}\\[5pt]
-                \option@SecondTeacher
+                \MakeUppercase{\unitsthesis@secondteacher}\\[5pt]
+                {\large \option@SecondTeacher}
             \fi
         \end{minipage}
 

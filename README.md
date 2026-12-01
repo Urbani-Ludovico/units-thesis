@@ -326,7 +326,7 @@ Name of the co-supervisor (*correlatore*), printed below the supervisor with its
 - **Default:** empty (*recommended*)
 - **Example:** `Department = {{Dipartimento di Ingegneria e Architettura}}`
 
-Full name of the department, printed in capital letters below the university name. If empty, the line is omitted. This option is only text: the logo is chosen by [`DepartmentCode`](#departmentcode).
+Full name of the department, printed in capital letters below the university name. If empty, the line is omitted. This option is only text: the logo is chosen by [`DepartmentCode`](#departmentcode). If the name is too long for one line, put a `|` where it should break, for example `Department = {{Dipartimento di Matematica, | Informatica e Geoscienze}}`. A `\\` cannot be used here, because packages such as `geometry` also read the class options.
 
 #### `DepartmentCode`
 - **Default:** empty (*recommended*)
